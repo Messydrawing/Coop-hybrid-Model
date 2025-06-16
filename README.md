@@ -120,9 +120,3 @@ python -m industrial_music.main --algo coop --data industrial-music
 ```
 `--algo` 可设为 `coop`、`nsga2`、`rl` 或 `moead`，`--data` 默认为 `industrial-music`。可用 `--n_users` 指定测试用户数量，并通过 `--seed` 固定随机性。若需启用基于图神经网络的特征编码，可额外传入 `--use-gnn`。
 
-## 数据来源与授权
-
-- `facilities.geojson` 来源于 [OpenStreetMap](https://www.openstreetmap.org/)，遵循
-  [Open Database License](https://opendatacommons.org/licenses/odbl/)。
-- 示例房源数据 `updated_houses_with_price_history.json` 仅用于研究演示，并非真实
-  商业数据。
