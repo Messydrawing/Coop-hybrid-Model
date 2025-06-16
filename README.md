@@ -19,15 +19,10 @@ Coop-Hybrid 将**深度强化学习（RL）**与**遗传算法（GA）**融合�
    为应对用户偏好权重的变化，Coop-Hybrid 提出了基于**条件策略网络**的自适应权重迁移方法。策略网络将用户偏好权重作为输入条件，使其能够针对不同权重配置动态调整决策策略。在训练过程中，通过逐步变化偏好权重引导策略网络在**Pareto 前沿**上连续滑动，学习整个折衷解空间的映射关系。这样，当用户调整目标权重时，无需重新训练模型，策略网络即可自适应地产生对应偏好下的最优解，实现对**多种偏好配置的无缝适应**。这一技术保证了本框架在偏好变化场景下的高效响应能力，并能够获取**非凸多目标优化**问题中完整的Pareto有效解集。
 
 3. **非凸多目标优化的广泛适用性**  
-   传统的加权和方法在目标关系为非凸时可能无法获得Pareto前沿上的所有关键解，而Coop-Hybrid 通过RL-GA混合策略和条件策略网络，能够跨越非凸区域寻找多样化解集。框架在**多目标非凸优化任务**中展现出卓越的通用性，对不同权重偏好和约束条件均具备鲁棒的适应能力。这意味着无论是在推荐系统中平衡多种业务指标，还是在工程设计中兼顾性能与成本等冲突目标，Coop-Hybrid 都能提供一套有效的求解范式。
+   传统的加权和方法在目标关系为非凸时可能无法获得Pareto前沿上的所有关键解，而Coop-Hybrid 通过RL-GA混合策略和条件策略网络，能够跨越非凸区域寻找多样化解集。框架在**多目标非凸优化任务**中展现出卓越的通用性，对不同权重偏好和约束条件均具备鲁棒的适应能力。这意味着在推荐系统中平衡多种业务指标Coop-Hybrid 能提供一套有效的求解范式。
 
 4. **模块化架构与跨任务迁移**
-   Coop-Hybrid 采用松耦合的模块化设计，各组件（如策略学习模块、进化算法模块、环境仿真模块等）可根据任务自由替换扩展。这种设计使框架具备**跨任务的适应能力**：只需更换环境模型或特定领域的模块，便可将同一套协同优化方法应用于新的多目标问题。我们已将该框架成功应用于**工业级推荐场景**（如个性化推荐中同时优化多项关键指标）和**工程优化场景**（如产品设计中性能与成本的权衡），均取得了显著效果。结果表明，Coop-Hybrid 在无需针对特定领域进行大量调整的情况下，就能高效地适应并求解不同类型的多目标优化问题。
-
-5. **权重扰动调度机制**
-   RL 模块在交互训练中会周期性地对评分权重与新颖度权重加入±5% 的随机扰动，并在随后的步骤中缓慢回到用户设定的原始权重。该机制不重置策略和经验回放，能够在保持已有策略的基础上迅速适应轻微的偏好波动。
-6. **协同调度器**
-   新增 `CooperativeScheduler` 模块统一注册 RL 与 GA 组件，通过 PreferenceManager 监听权重变化，在种群初始化和策略更新阶段同步两类算法，使协同流程更加稳定。
+   Coop-Hybrid 采用松耦合的模块化设计，各组件（如策略学习模块、进化算法模块、环境仿真模块等）可根据任务自由替换扩展。这种设计使框架具备**跨任务的适应能力**：只需更换环境模型或特定领域的模块，便可将同一套协同优化方法应用于新的多目标问题。我们已将该框架成功应用于**工业级推荐场景**（如个性化推荐中同时优化多项关键指标）取得了显著效果。结果表明，Coop-Hybrid 在无需针对特定领域进行大量调整的情况下，就能高效地适应并求解不同类型的多目标优化问题。
 
 ---
 
@@ -85,92 +80,19 @@ Coop-Hybrid 将**深度强化学习（RL）**与**遗传算法（GA）**融合�
 - Matplotlib 3.7.1
 - Numpy 2.2.6
 
-1. 推荐使用提供的一键脚本：`./run.sh`。脚本会自动安装依赖并执行训练，可将自然语言描述作为参数传入：
-   `./run.sh --nl "希望房子便宜并靠近学校"`
-2. 若已安装好依赖，也可直接运行：`python train.py`
-3. 训练完成后可在命令行查看推荐结果或在生成的日志中获取模型指标。
-
 ### 复现论文中的对比实验
 
-使用 `experiments.py` 可以分别运行加权排序(`weighted`)、仅进化(`evolution`)、混合方法(`hybrid`)以及协同混合(`coop_hybrid`)四种模式：
-
-```bash
-python experiments.py weighted
-python experiments.py evolution
-python experiments.py hybrid
-python experiments.py coop_hybrid
-```
-其中 `evolution`、`hybrid` 和 `coop_hybrid` 模式会在当前目录生成 `*_pareto.json` 及对应的 PNG 图像，用于展示帕累托前沿。
-
-### 实时交互演示
-
-`interactive_demo.py` 可以读取 `adjust_order.json` 中的自然语言描述或通过 `--nl` 直接指定描述，自动更新偏好并重新输出推荐结果：
-
-```bash
-python interactive_demo.py --nl "希望房子更大并靠近医院"
-```
-
-### 偏好配置示例
-
-`user_preferences.json` 可加入 `diversity_weight` 字段调节推荐多样性，未指定时默认 0.45。
-
-### 测试评估
-
-使用 `evaluation.py` 可一次性运行五种方法并生成评测指标及训练曲线到指定目录：
-
-```bash
-python evaluation.py --out eval_plots
-```
-
-如需多次随机生成偏好后求平均结果，可指定 `--num-runs`：
-
-```bash
-python evaluation.py --out eval_plots --num-runs 5
-```
-平均指标会写入 `average_metrics.json`，并在输出目录生成对应的柱状图。
-若需并行执行这些独立评测，可额外设置 `--workers` 指定并行进程数：
-
-```bash
-python evaluation.py --out eval_plots --num-runs 5 --workers 4
 ```
 
 ### 参数敏感性分析
 
-`param_sensitivity.py` 用于考察遗传算法和强化学习关键参数对优化结果的影响。
-直接运行即可在 `plots/` 目录生成 `sensitivity_results.csv` 以及相应折线图和箱线图：
+`industrial_ml/hyperparam_search.py` 用于考察遗传算法和强化学习关键参数对优化结果的影响。
+直接运行即可在根目录生成 `search_results.txt`：
 
 ```bash
-python param_sensitivity.py
+python -m industrial_ml.hyperparam_search --data ml-1m/ml-1m --n_users 40 --workers 10 --topk 10 --strategy grid --output search_results.txt 
 ```
 
-### Preference Migration Demo
-
-`preference_migration.py` 展示在偏好权重阶段性变化时如何利用同一
-`CooperativeHybridOptimizer` 连续优化。脚本按顺序应用多组权重，每个阶段运行若干
-代并记录 Hypervolume 与 RL 得分：
-
-```bash
-python preference_migration.py --gens 5 --out migration_metrics.json
-```
-
-生成的 JSON 文件中包含 `hypervolume` 曲线和 `rl_scores`，可用于观察偏好迁移带来的
-收敛速度提升。
-
-### 项目概述
-
-本仓库实现了一个多目标房产推荐系统，融合 GNN、强化学习以及进化搜索。
-使用 `run.sh` 或 `python train.py` 可训练完整流程。`experiments.py` 用于复现消融实验并导出帕累托前沿数据，`interactive_demo.py` 演示如何通过自然语言动态更新用户偏好。
-
-### 基准验证
-
-可通过 `dtlz2.py` 与 `knapsack250.py` 两个基准测试算法效果，运行方式如下：
-
-```bash
-python benchmark_validation.py
-```
-
-脚本将分别在两个基准上执行 Cooperative Hybrid、NSGA-II 与 MOEA/D，
-计算并保存 Hypervolume、Spread、IGD 等指标，同时在 `plots/` 目录生成帕累托前沿图。
 
 ### MovieLens 工业推荐实验
 
@@ -180,7 +102,7 @@ python benchmark_validation.py
 python -m industrial_ml.main --mode hybrid --data ml-1m/ml-1m
 ```
 
-其中 `--mode` 还可设为 `nsga`、`bpr` 或 `moead`，`--data` 默认为 `ml-1m/ml-1m`。
+其中 `--mode` 还可设为 `nsga`、`rnsga3`、`gbea` 或 `moead`，`--data` 默认为 `ml-1m/ml-1m`。
 若只想随机抽取部分测试用户，可通过 `--n_users` 指定数量，并可使用 `--seed` 固定随机性，例如：
 
 ```bash
@@ -188,18 +110,6 @@ python -m industrial_ml.main --mode hybrid --data ml-1m/ml-1m --n_users 100 --wo
 ```
 
 该推荐实验体现了多目标场景下的**多个用户需求**：每位用户都同时关注精准度、召回率、排名质量等指标，并且不同用户会为这些目标分配各异的权重。脚本通过采样多组权重来模拟这种差异。由于这些指标相互制衡，没有唯一能在所有维度都最优的推荐列表，算法需生成覆盖多种偏好的折衷解。此处的 Hypervolume (HV) 指标衡量这些解在多维指标空间的覆盖范围，得分越高表示对更多偏好组合都能提供兼顾准确度与多样性的推荐效果；同时新增的 Diversity 指标计算这些解在指标空间的平均距离，用于衡量推荐集合的多样化程度。随后脚本还会对每位用户的 HV 和 Diversity 单独求取，并在所有用户中取平均，以观察整体的个体推荐质量。
-
-### Multi-objective flexible job shop cell scheduling 实验
-
-`industrial_flexible` 目录提供对柔性作业车间实例的简化测试脚本，可按下列方式运行：
-
-```bash
-python -m industrial_flexible.main --instance flexible-job-shop/Instances/Small/Ins.#1.csv --mode hybrid --weights 5
-```
-
-`--mode` 可在 `nsga`、`moead` 与 `hybrid` 之间选择，`--weights` 指生成的偏好权重组合数量。可通过 `--seed` 设置随机种子（默认值为 `0`）以获得可复现的结果。脚本将输出各算法一次运行所得的调度目标值，并计算 Hypervolume 与多样性指标。
-
-该调度实验需在**工期**与**负载均衡**两个目标之间进行权衡，代表了生产计划中不同管理者的需求差异。通过 `--weights` 随机生成多组权重组合，算法会在这些配置下搜索调度方案。由于缩短工期往往会导致负载分配不均，没有单一方案可以同时最小化两项指标，因此我们关注的是一组覆盖不同偏好的折衷解。HV 值越高说明这些方案在两目标空间覆盖更广，用户能在短工期与高均衡之间获得更丰富、质量更佳的选择。
 
 
 ### LastFM 音乐推荐实验
