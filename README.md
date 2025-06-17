@@ -1,7 +1,7 @@
 # Coop-hybrid-Model
 
 <p align="center">
-  <img src="docs/logo/coop_hybrid.svg" width="280" alt="Coop-Hybrid logo">
+  <img src="docs/logo.png" width="280" alt="Coop-Hybrid logo">
 </p>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
