@@ -132,7 +132,7 @@ python -m industrial_ml.hyperparam_search \
 4. **在线偏好追踪**：秒级响应实时权重漂移
 5. **新进化算子插件**：ES、MOPSO、DE 等一键接入
 
-欢迎提出 Issue 或 PR，一起探索新边界 🚀
+欢迎提出 Issue 或 PR。
 
 ---
 
