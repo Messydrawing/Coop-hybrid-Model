@@ -6,7 +6,6 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/)
-[![PyPI version](https://img.shields.io/pypi/v/coop-hybrid.svg)](https://pypi.org/project/coop-hybrid/)
 
 > **Coop-Hybrid** – a bidirectional **RL × GA** framework for **Multi-Objective Optimisation**.
 > 已在工业级推荐系统、工程设计优化等场景获得显著增益，项目以 **MIT License** 完全开源。
