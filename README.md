@@ -1,4 +1,4 @@
-# AI-Real-Estate-Agent
+# Coop-hybrid-Model
 
 <p align="center">
   <img src="docs/logo/coop_hybrid.svg" width="280" alt="Coop-Hybrid logo">
@@ -161,7 +161,7 @@ python -m industrial_ml.hyperparam_search \
   title   = {Coop-Hybrid: Bidirectional RL-GA Framework for Multi-Objective Optimisation},
   author  = {Anonymous et al.},
   year    = {2025},
-  url     = {https://github.com/yourname/AI-Real-Estate-Agent}
+  url     = {https://github.com/yourname/Coop-hybrid-Model}
 }
 ```
 
@@ -180,4 +180,4 @@ python -m industrial_ml.hyperparam_search \
 
 本项目采用 **MIT License**，详见 [LICENSE](LICENSE)。
 
-> © 2025 AI-Real-Estate-Agent Contributors
+> © 2025 Coop-hybrid-Model Contributors
