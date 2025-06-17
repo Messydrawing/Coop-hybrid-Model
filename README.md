@@ -17,16 +17,15 @@
 * [1. 项目愿景](#1-项目愿景)
 * [2. Coop-Hybrid : 关键特性](#2-coop-hybrid-关键特性)
 * [3. 安装与依赖](#3-安装与依赖)
-* [4. 快速上手](#4-快速上手)
-* [5. 复现论文实验](#5-复现论文实验)
+* [4. 复现论文实验](#4-复现论文实验)
 
-  * [5.1 MovieLens 1M](#51-movielens1m)
-  * [5.2 LastFM 音乐推荐](#52-lastfm-音乐推荐)
-  * [5.3 参数敏感性分析](#53-参数敏感性分析)
-* [6. 研究与扩展方向](#6-研究与扩展方向)
-* [7. 引用](#7-引用)
-* [8. 贡献指南](#8-贡献指南)
-* [9. 许可证](#9-许可证)
+  * [4.1 MovieLens 1M](#41-movielens1m)
+  * [4.2 LastFM 音乐推荐](#42-lastfm-音乐推荐)
+  * [4.3 参数敏感性分析](#43-参数敏感性分析)
+* [5. 研究与扩展方向](#5-研究与扩展方向)
+* [6. 引用](#6-引用)
+* [7. 贡献指南](#7-贡献指南)
+* [8. 许可证](#8-许可证)
 
 ---
 
@@ -83,25 +82,10 @@ pip install -r requirements.txt
 
 > **CPU-only**：省略 `cudatoolkit` 并安装 `pytorch-cpu`。
 
----
 
-## 4. 快速上手
+## 4. 复现论文实验
 
-```bash
-git clone https://github.com/yourname/AI-Real-Estate-Agent.git
-cd AI-Real-Estate-Agent
-
-# 运行 toy 环境示例（200 episodes）
-python -m coop_hybrid.quickstart --episodes 200
-```
-
-程序会打印 **HV / IGD / MAP** 等指标，并将最优解集保存到 `results/`。
-
----
-
-## 5. 复现论文实验
-
-### 5.1 MovieLens 1M
+### 4.1 MovieLens 1M
 
 ```bash
 python -m industrial_ml.main \
@@ -115,7 +99,7 @@ python -m industrial_ml.main \
 
 可选 `--mode {nsga,rnsga3,gbea,moead}` 与基线对比。
 
-### 5.2 LastFM 音乐推荐
+### 4.2 LastFM 音乐推荐
 
 ```bash
 python -m industrial_music.main \
@@ -127,7 +111,7 @@ python -m industrial_music.main \
 
 `--algo` 支持 `nsga2 / rl / moead` 等多种基线。
 
-### 5.3 参数敏感性分析
+### 4.3 参数敏感性分析
 
 ```bash
 python -m industrial_ml.hyperparam_search \
@@ -136,11 +120,11 @@ python -m industrial_ml.hyperparam_search \
   --output search_results.txt
 ```
 
-结果保存在根目录，并自动生成趋势图至 `figs/`。
+结果保存在根目录。
 
 ---
 
-## 6. 研究与扩展方向
+## 5. 研究与扩展方向
 
 1. **经验共享调度**：动态调节 GA→RL / RL→GA 信息流强度
 2. **理论收敛性分析**：高维目标空间的效率与边界
@@ -152,7 +136,7 @@ python -m industrial_ml.hyperparam_search \
 
 ---
 
-## 7. 引用
+## 6. 引用
 
 若使用本项目，请在论文或报告中引用：
 
@@ -167,7 +151,7 @@ python -m industrial_ml.hyperparam_search \
 
 ---
 
-## 8. 贡献指南
+## 7. 贡献指南
 
 1. **Fork → Commit → Pull Request**
 2. 代码风格：`black==24.4`, `ruff==0.4`
@@ -176,7 +160,7 @@ python -m industrial_ml.hyperparam_search \
 
 ---
 
-## 9. 许可证
+## 8. 许可证
 
 本项目采用 **MIT License**，详见 [LICENSE](LICENSE)。
 
