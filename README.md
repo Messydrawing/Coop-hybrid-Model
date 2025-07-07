@@ -145,7 +145,7 @@ python -m industrial_ml.hyperparam_search \
   title   = {Coop-Hybrid: Bidirectional RL-GA Framework for Multi-Objective Optimisation},
   author  = {Anonymous et al.},
   year    = {2025},
-  url     = {https://github.com/yourname/Coop-hybrid-Model}
+  url     = {https://github.com/Messydrawing/Coop-hybrid-Model}
 }
 ```
 
